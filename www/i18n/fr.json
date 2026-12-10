@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "title": "Allonzy : une souris et un clavier pour tous vos ordinateurs",
+    "description": "Logiciel libre et gratuit pour partager une souris et un clavier entre Linux, Windows et macOS sur votre réseau local."
+  },
+  "nav": { "compat": "Compatibilité", "language": "Langue" },
+  "hero": {
+    "title": "Une souris et un clavier pour tous vos ordinateurs",
+    "sub": "Poussez le curseur au-delà du bord d’un écran : il arrive sur l’ordinateur d’à côté. Fonctionne entre Linux, Windows et macOS sur votre réseau local.",
+    "cta": "Télécharger Allonzy",
+    "hint": "Déplacez votre pointeur d’un écran à l’autre et tapez au clavier. Les touches suivent le curseur."
+  },
+  "steps": {
+    "title": "Prêt en trois étapes",
+    "install": { "title": "Installez-le partout", "text": "Lancez Allonzy sur chaque ordinateur à relier." },
+    "add": { "title": "Ajoutez l’autre ordinateur", "text": "Cliquez sur « Add client », saisissez son nom d’hôte et choisissez de quel côté de votre écran il se trouve." },
+    "authorize": { "title": "Autorisez le vôtre", "text": "Sur l’autre ordinateur, ouvrez « Access », vérifiez votre empreinte et cliquez sur « Authorize »." }
+  },
+  "features": {
+    "title": "Ce qu’il vous apporte",
+    "encrypted": { "title": "Échanges chiffrés", "text": "Tout ce qui circule entre vos ordinateurs est chiffré avec TLS/DTLS. Seuls les appareils que vous autorisez peuvent prendre le contrôle." },
+    "clipboard": { "title": "Presse-papiers partagé", "text": "Copiez sur un ordinateur, collez sur un autre. Fonctionne avec le texte et les images, captures d’écran comprises." },
+    "gestures": { "title": "Gestes du pavé tactile", "text": "Balayez à trois ou quatre doigts pour changer d’espace de travail ou d’application sur l’ordinateur que vous contrôlez." },
+    "release": { "title": "Aucune touche bloquée", "text": "Si un ordinateur se déconnecte, Allonzy vous rend la souris et relâche les touches enfoncées." },
+    "frontends": { "title": "Fenêtre, terminal ou service", "text": "Utilisez l’application de bureau, l’interface en terminal via SSH, ou laissez-le tourner en arrière-plan." },
+    "open": { "title": "Libre et gratuit", "text": "Écrit en Rust, sous licence GPL. Sans compte ni abonnement." }
+  },
+  "compat": {
+    "title": "Compatibilité",
+    "system": "Système",
+    "sends": "Contrôle les autres",
+    "receives": "Peut être contrôlé",
+    "yes": "Oui",
+    "notYet": "Pas encore",
+    "note": "Pour l’instant, les gestes du pavé tactile ne peuvent être envoyés que depuis Linux, et certains environnements demandent une configuration supplémentaire. Pour partager le presse-papiers, chaque ordinateur doit autoriser l’autre."
+  },
+  "download": {
+    "title": "Télécharger Allonzy",
+    "text": "Choisissez votre système pour voir les fichiers disponibles sur GitHub.",
+    "mac": "Si macOS refuse d’ouvrir l’application, exécutez <code>xattr -rd com.apple.quarantine Allonzy.app</code> dans le Terminal."
+  },
+  "footer": { "fork": "Allonzy est un fork de <a>Lan Mouse</a>, par feschber et ses contributeurs." },
+  "error": { "title": "Cette page n’existe pas", "home": "Aller à l’accueil" }
+}

@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "title": "Allonzy：一套键鼠，控制所有电脑",
+    "description": "免费开源软件，通过局域网在 Linux、Windows 和 macOS 之间共享鼠标和键盘。"
+  },
+  "nav": { "compat": "兼容性", "language": "语言" },
+  "hero": {
+    "title": "一套键鼠，控制所有电脑",
+    "sub": "将光标移出屏幕边缘，它就会出现在旁边的电脑上。支持 Linux、Windows 和 macOS，通过局域网连接。",
+    "cta": "下载 Allonzy",
+    "hint": "在屏幕之间移动鼠标并打字，光标在哪里，文字就出现在哪里。"
+  },
+  "steps": {
+    "title": "三步完成设置",
+    "install": { "title": "在每台电脑上安装", "text": "在需要连接的每台电脑上运行 Allonzy。" },
+    "add": { "title": "添加另一台电脑", "text": "点击“Add client”，输入主机名，并选择它位于屏幕的哪一侧。" },
+    "authorize": { "title": "授权你的电脑", "text": "在另一台电脑上打开“Access”，核对你的指纹，然后点击“Authorize”。" }
+  },
+  "features": {
+    "title": "功能特点",
+    "encrypted": { "title": "加密传输", "text": "电脑之间的所有数据均使用 TLS/DTLS 加密。只有经你授权的设备才能发送操作。" },
+    "clipboard": { "title": "共享剪贴板", "text": "在一台电脑上复制，在另一台上粘贴。支持文本和图片，包括屏幕截图。" },
+    "gestures": { "title": "触控板手势", "text": "用三指或四指滑动，即可在被控制的电脑上切换工作区或应用。" },
+    "release": { "title": "按键不会卡住", "text": "如果某台电脑断线，Allonzy 会归还鼠标控制权，并松开所有按下的按键。" },
+    "frontends": { "title": "窗口、终端或后台服务", "text": "可以使用桌面应用、通过 SSH 使用终端界面，或让它在后台运行。" },
+    "open": { "title": "免费开源", "text": "使用 Rust 编写，采用 GPL 许可证。无需账号，无需订阅。" }
+  },
+  "compat": {
+    "title": "兼容性",
+    "system": "系统",
+    "sends": "控制其他电脑",
+    "receives": "被其他电脑控制",
+    "yes": "支持",
+    "notYet": "暂不支持",
+    "note": "触控板手势目前只能从 Linux 发送，部分桌面环境需要额外设置。共享剪贴板需要两台电脑相互授权。"
+  },
+  "download": {
+    "title": "下载 Allonzy",
+    "text": "选择你的系统，前往 GitHub 查看可用文件。",
+    "mac": "如果 macOS 无法打开应用，请在终端中运行 <code>xattr -rd com.apple.quarantine Allonzy.app</code>。"
+  },
+  "footer": { "fork": "Allonzy 是 <a>Lan Mouse</a> 的分支，原作者为 feschber 及其他贡献者。" },
+  "error": { "title": "页面不存在", "home": "返回首页" }
+}

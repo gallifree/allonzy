@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "title": "Allonzy: one mouse and keyboard for all your computers",
+    "description": "Free, open-source software to share a mouse and keyboard between Linux, Windows and macOS over your local network."
+  },
+  "nav": { "compat": "Compatibility", "language": "Language" },
+  "hero": {
+    "title": "One mouse and keyboard for all your computers",
+    "sub": "Push the cursor past the edge of one screen and it lands on the next computer. Works across Linux, Windows and macOS on your local network.",
+    "cta": "Download Allonzy",
+    "hint": "Move your pointer across the screens and type. Keys go wherever the cursor is."
+  },
+  "steps": {
+    "title": "Set up in three steps",
+    "install": { "title": "Install it on each computer", "text": "Run Allonzy on every computer you want to link." },
+    "add": { "title": "Add the other computer", "text": "Click “Add client”, enter its hostname and choose which side of your screen it is on." },
+    "authorize": { "title": "Authorize yours", "text": "On the other computer, open “Access”, check your fingerprint and click “Authorize”." }
+  },
+  "features": {
+    "title": "What you get",
+    "encrypted": { "title": "Encrypted traffic", "text": "Everything sent between your computers is encrypted with TLS/DTLS. Only devices you authorize can send input." },
+    "clipboard": { "title": "Shared clipboard", "text": "Copy on one computer and paste on another. Works with text and images, including screenshots." },
+    "gestures": { "title": "Touchpad gestures", "text": "Swipe with three or four fingers to switch workspaces or apps on the computer you control." },
+    "release": { "title": "No stuck keys", "text": "If a computer goes offline, Allonzy gives your mouse back and releases any pressed keys." },
+    "frontends": { "title": "Window, terminal or service", "text": "Use the desktop app, the terminal interface over SSH, or run it in the background." },
+    "open": { "title": "Free and open source", "text": "Written in Rust under the GPL. No account, no subscription." }
+  },
+  "compat": {
+    "title": "Compatibility",
+    "system": "System",
+    "sends": "Controls others",
+    "receives": "Can be controlled",
+    "yes": "Yes",
+    "notYet": "Not yet",
+    "note": "Touchpad gestures can only be sent from Linux for now, and some desktops need extra setup. Clipboard sharing requires both computers to authorize each other."
+  },
+  "download": {
+    "title": "Download Allonzy",
+    "text": "Pick your system to see the available files on GitHub.",
+    "mac": "If macOS refuses to open the app, run <code>xattr -rd com.apple.quarantine Allonzy.app</code> in the Terminal."
+  },
+  "footer": { "fork": "Allonzy is a fork of <a>Lan Mouse</a> by feschber and contributors." },
+  "error": { "title": "This page does not exist", "home": "Go to the home page" }
+}

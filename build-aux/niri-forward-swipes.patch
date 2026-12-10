@@ -1,0 +1,20 @@
+--- a/src/input/mod.rs
++++ b/src/input/mod.rs
+@@ -3744,12 +3744,15 @@
+             return;
+         }
+ 
+-        if event.fingers() == 3 {
++        // Leave swipes to clients that inhibit shortcuts, such as software KVMs.
++        let inhibited = self.is_inhibiting_shortcuts();
++
++        if event.fingers() == 3 && !inhibited {
+             self.niri.gesture_swipe_3f_cumulative = Some((0., 0.));
+ 
+             // We handled this event.
+             return;
+-        } else if event.fingers() == 4 {
++        } else if event.fingers() == 4 && !inhibited {
+             self.niri.layout.overview_gesture_begin();
+             self.niri.queue_redraw_all();
+ 

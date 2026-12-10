@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- for packaging: /usr/lib/firewalld/services/allonzy.xml -->
+<!-- configure manually: /etc/firewalld/services/allonzy.xml -->
+<service>
+  <short>Allonzy</short>
+  <description>mouse and keyboard sharing via LAN</description>
+  <!-- DTLS, QUIC and TLS/TCP, see "Encryption" in README.md -->
+  <port port="4242" protocol="udp"/>
+  <port port="4243" protocol="udp"/>
+  <port port="4242" protocol="tcp"/>
+</service>

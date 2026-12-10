@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "title": "Allonzy: un ratón y un teclado para todos tus ordenadores",
+    "description": "Software libre y gratuito para compartir ratón y teclado entre Linux, Windows y macOS en tu red local."
+  },
+  "nav": { "compat": "Compatibilidad", "language": "Idioma" },
+  "hero": {
+    "title": "Un ratón y un teclado para todos tus ordenadores",
+    "sub": "Lleva el cursor más allá del borde de una pantalla y aparecerá en el ordenador de al lado. Funciona entre Linux, Windows y macOS en tu red local.",
+    "cta": "Descargar Allonzy",
+    "hint": "Mueve el puntero por las pantallas y escribe. Las teclas van adonde esté el cursor."
+  },
+  "steps": {
+    "title": "Listo en tres pasos",
+    "install": { "title": "Instálalo en cada ordenador", "text": "Abre Allonzy en todos los ordenadores que quieras conectar." },
+    "add": { "title": "Añade el otro ordenador", "text": "Haz clic en «Add client», escribe su nombre de host y elige en qué lado de tu pantalla está." },
+    "authorize": { "title": "Autoriza el tuyo", "text": "En el otro ordenador, abre «Access», comprueba tu huella y haz clic en «Authorize»." }
+  },
+  "features": {
+    "title": "Qué te ofrece",
+    "encrypted": { "title": "Tráfico cifrado", "text": "Todo lo que se envía entre tus ordenadores va cifrado con TLS/DTLS. Solo los dispositivos que autorices pueden enviar pulsaciones y movimientos." },
+    "clipboard": { "title": "Portapapeles compartido", "text": "Copia en un ordenador y pega en otro. Funciona con texto e imágenes, incluidas las capturas de pantalla." },
+    "gestures": { "title": "Gestos del panel táctil", "text": "Desliza tres o cuatro dedos para cambiar de espacio de trabajo o de aplicación en el ordenador que controlas." },
+    "release": { "title": "Sin teclas atascadas", "text": "Si un ordenador se desconecta, Allonzy te devuelve el ratón y suelta las teclas pulsadas." },
+    "frontends": { "title": "Ventana, terminal o servicio", "text": "Usa la aplicación de escritorio, la interfaz de terminal por SSH o déjalo en segundo plano." },
+    "open": { "title": "Libre y gratuito", "text": "Escrito en Rust, con licencia GPL. Sin cuenta ni suscripción." }
+  },
+  "compat": {
+    "title": "Compatibilidad",
+    "system": "Sistema",
+    "sends": "Controla otros",
+    "receives": "Puede controlarse",
+    "yes": "Sí",
+    "notYet": "Todavía no",
+    "note": "Por ahora, los gestos del panel táctil solo se pueden enviar desde Linux, y algunos escritorios requieren configuración adicional. Para compartir el portapapeles, ambos ordenadores deben autorizarse mutuamente."
+  },
+  "download": {
+    "title": "Descargar Allonzy",
+    "text": "Elige tu sistema para ver los archivos disponibles en GitHub.",
+    "mac": "Si macOS no deja abrir la aplicación, ejecuta <code>xattr -rd com.apple.quarantine Allonzy.app</code> en el Terminal."
+  },
+  "footer": { "fork": "Allonzy es un fork de <a>Lan Mouse</a>, de feschber y colaboradores." },
+  "error": { "title": "Esta página no existe", "home": "Ir a la página de inicio" }
+}

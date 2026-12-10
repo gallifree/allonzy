@@ -1,0 +1,108 @@
+[workspace]
+members = [
+    "crates/input-capture",
+    "crates/input-emulation",
+    "crates/input-event",
+    "crates/allonzy-ipc",
+    "crates/allonzy-cli",
+    "crates/allonzy-proto",
+    "crates/allonzy-frontend",
+    "crates/allonzy-egui",
+    "crates/allonzy-tui",
+]
+
+[package]
+name = "allonzy"
+description = "Software KVM Switch / mouse & keyboard sharing software for Local Area Networks"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+repository = "https://github.com/feschber/lan-mouse"
+
+[profile.release]
+codegen-units = 1
+lto = "fat"
+strip = true
+panic = "abort"
+
+[build-dependencies]
+shadow-rs = "1.2.0"
+
+[dependencies]
+input-event = { path = "crates/input-event", version = "0.1.0" }
+input-emulation = { path = "crates/input-emulation", version = "0.1.0", default-features = false }
+input-capture = { path = "crates/input-capture", version = "0.1.0", default-features = false }
+allonzy-cli = { path = "crates/allonzy-cli", version = "0.1.0" }
+allonzy-egui = { path = "crates/allonzy-egui", version = "0.1.0", optional = true }
+allonzy-tui = { path = "crates/allonzy-tui", version = "0.1.0", optional = true }
+allonzy-ipc = { path = "crates/allonzy-ipc", version = "0.1.0" }
+allonzy-proto = { path = "crates/allonzy-proto", version = "0.1.0" }
+shadow-rs = { version = "1.2.0", features = ["metadata"] }
+
+toml = "0.8"
+toml_edit = { version = "0.22", features = ["serde"] }
+serde = { version = "1.0", features = ["derive"] }
+log = "0.4.20"
+env_logger = "0.11.3"
+tokio = { version = "1.32.0", features = [
+    "io-util",
+    "io-std",
+    "macros",
+    "net",
+    "process",
+    "rt",
+    "sync",
+    "signal",
+] }
+futures = "0.3.28"
+clap = { version = "4.4.11", features = ["derive"] }
+slab = "0.4.9"
+thiserror = "2.0.0"
+tokio-util = "0.7.11"
+local-channel = "0.1.5"
+arboard = { version = "3.7", default-features = false, features = ["image-data", "wayland-data-control"] }
+png = "0.18"
+quinn = { version = "0.11", default-features = false, features = ["runtime-tokio", "rustls-ring"] }
+tokio-rustls = { version = "0.26", default-features = false, features = ["ring"] }
+webrtc-dtls = { version = "0.12.0", features = ["pem"] }
+webrtc-util = "0.11.0"
+rustls = { version = "0.23.12", default-features = false, features = [
+    "std",
+    "ring",
+] }
+sha2 = "0.10.8"
+notify = "8.2.0"
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2.148"
+
+[features]
+default = [
+    "egui",
+    "tui",
+    "layer_shell_capture",
+    "x11_capture",
+    "libei_capture",
+    "wlroots_emulation",
+    "libei_emulation",
+    "rdp_emulation",
+    "x11_emulation",
+]
+egui = ["dep:allonzy-egui"]
+tui = ["dep:allonzy-tui"]
+layer_shell_capture = ["input-capture/layer_shell"]
+x11_capture = ["input-capture/x11"]
+libei_capture = ["input-event/libei", "input-capture/libei"]
+libei_emulation = ["input-event/libei", "input-emulation/libei"]
+wlroots_emulation = ["input-emulation/wlroots"]
+x11_emulation = ["input-emulation/x11"]
+rdp_emulation = ["input-emulation/remote_desktop_portal"]
+
+[package.metadata.bundle]
+name = "Allonzy"
+icon = ["target/icon.icns", "resources/mu.gallifree.Allonzy.svg"]
+identifier = "mu.gallifree.Allonzy"
+
+[package.metadata.bundle.osx]
+info_plist_exts = ["build-aux/macos-info.plist"]
+

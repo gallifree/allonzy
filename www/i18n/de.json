@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "title": "Allonzy: eine Maus und Tastatur für alle deine Computer",
+    "description": "Freie Open-Source-Software, um Maus und Tastatur im lokalen Netzwerk zwischen Linux, Windows und macOS zu teilen."
+  },
+  "nav": { "compat": "Kompatibilität", "language": "Sprache" },
+  "hero": {
+    "title": "Eine Maus und Tastatur für alle deine Computer",
+    "sub": "Schieb den Mauszeiger über den Bildschirmrand, und er landet auf dem nächsten Computer. Funktioniert mit Linux, Windows und macOS in deinem lokalen Netzwerk.",
+    "cta": "Allonzy herunterladen",
+    "hint": "Beweg den Mauszeiger über die Bildschirme und tippe. Die Tasten landen dort, wo der Zeiger ist."
+  },
+  "steps": {
+    "title": "In drei Schritten startklar",
+    "install": { "title": "Überall installieren", "text": "Starte Allonzy auf jedem Computer, den du verbinden möchtest." },
+    "add": { "title": "Anderen Computer hinzufügen", "text": "Klick auf „Add client“, gib den Hostnamen ein und wähle, auf welcher Seite deines Bildschirms er steht." },
+    "authorize": { "title": "Deinen autorisieren", "text": "Öffne auf dem anderen Computer „Access“, prüfe deinen Fingerabdruck und klick auf „Authorize“." }
+  },
+  "features": {
+    "title": "Das bekommst du",
+    "encrypted": { "title": "Verschlüsselt", "text": "Alles, was zwischen deinen Computern übertragen wird, ist mit TLS/DTLS verschlüsselt. Nur von dir autorisierte Geräte können Eingaben senden." },
+    "clipboard": { "title": "Gemeinsame Zwischenablage", "text": "Auf einem Computer kopieren, auf dem anderen einfügen. Klappt mit Text und Bildern, auch mit Screenshots." },
+    "gestures": { "title": "Touchpad-Gesten", "text": "Wisch mit drei oder vier Fingern, um auf dem gesteuerten Computer den Arbeitsbereich oder die App zu wechseln." },
+    "release": { "title": "Keine hängenden Tasten", "text": "Geht ein Computer offline, gibt Allonzy deine Maus frei und lässt gedrückte Tasten los." },
+    "frontends": { "title": "Fenster, Terminal oder Dienst", "text": "Nutze die Desktop-App, die Terminaloberfläche über SSH oder lass es im Hintergrund laufen." },
+    "open": { "title": "Frei und quelloffen", "text": "In Rust geschrieben, unter der GPL. Kein Konto, kein Abo." }
+  },
+  "compat": {
+    "title": "Kompatibilität",
+    "system": "System",
+    "sends": "Steuert andere",
+    "receives": "Ist steuerbar",
+    "yes": "Ja",
+    "notYet": "Noch nicht",
+    "note": "Touchpad-Gesten lassen sich vorerst nur von Linux aus senden, und manche Desktops müssen dafür extra eingerichtet werden. Für die gemeinsame Zwischenablage müssen sich beide Computer gegenseitig autorisieren."
+  },
+  "download": {
+    "title": "Allonzy herunterladen",
+    "text": "Wähle dein System, um die verfügbaren Dateien auf GitHub zu sehen.",
+    "mac": "Falls macOS die App nicht öffnet, führe <code>xattr -rd com.apple.quarantine Allonzy.app</code> im Terminal aus."
+  },
+  "footer": { "fork": "Allonzy ist ein Fork von <a>Lan Mouse</a> von feschber und Mitwirkenden." },
+  "error": { "title": "Diese Seite gibt es nicht", "home": "Zur Startseite" }
+}
