@@ -17,7 +17,6 @@ jobs:
       matrix:
         os:
           - ubuntu-latest
-          - macos-15-intel
           - macos-latest
     name: "Build"
     runs-on: ${{ matrix.os }}
@@ -28,10 +27,6 @@ jobs:
           submodules: recursive
 
       - uses: cachix/install-nix-action@v32
-        if: matrix.os != 'macos-15-intel'
-      # v32 dropped support for Intel Macs
-      - uses: cachix/install-nix-action@v31
-        if: matrix.os == 'macos-15-intel'
       - uses: cachix/cachix-action@v18
         with:
           name: allonzy
@@ -40,10 +35,6 @@ jobs:
       - name: Build allonzy (x86_64-linux)
         if: matrix.os == 'ubuntu-latest'
         run: nix build --print-build-logs --show-trace .#packages.x86_64-linux.allonzy
-
-      - name: Build allonzy (x86_64-darwin)
-        if: matrix.os == 'macos-15-intel'
-        run: nix build --print-build-logs --show-trace .#packages.x86_64-darwin.allonzy
 
       - name: Build allonzy (aarch64-darwin)
         if: matrix.os == 'macos-latest'

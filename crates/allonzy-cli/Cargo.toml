@@ -1,13 +1,13 @@
 [package]
 name = "allonzy-cli"
 description = "CLI Frontend for allonzy"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 license = "GPL-3.0-or-later"
 repository = "https://github.com/feschber/lan-mouse"
 
 [dependencies]
 futures = "0.3.30"
-allonzy-ipc = { path = "../allonzy-ipc", version = "0.1.0" }
+allonzy-ipc = { path = "../allonzy-ipc", version = "0.1.1" }
 clap = { version = "4.4.11", features = ["derive"] }
 thiserror = "2.0.0"

@@ -1,12 +1,12 @@
 [package]
 name = "allonzy-tui"
 description = "Terminal (ratatui) frontend for allonzy"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 license = "GPL-3.0-or-later"
 repository = "https://github.com/feschber/lan-mouse"
 
 [dependencies]
-allonzy-frontend = { path = "../allonzy-frontend", version = "0.1.0" }
-allonzy-ipc = { path = "../allonzy-ipc", version = "0.1.0" }
+allonzy-frontend = { path = "../allonzy-frontend", version = "0.1.1" }
+allonzy-ipc = { path = "../allonzy-ipc", version = "0.1.1" }
 ratatui = "0.30.2"
