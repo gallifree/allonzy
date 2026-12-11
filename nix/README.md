@@ -3,10 +3,10 @@
 ## Run
 
 ```bash
-nix run .
+nix run path:.
 
 # With params
-nix run . -- --help
+nix run path:. -- --help
 
 ```
 

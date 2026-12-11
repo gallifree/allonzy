@@ -8,6 +8,7 @@ on:
 
 env:
   CARGO_TERM_COLOR: always
+  CARGO_PROFILE_DEV_DEBUG: 0
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
@@ -36,8 +37,6 @@ jobs:
           - macos-latest
           - macos-15-intel
         job:
-          - build
-          - check
           - clippy
           - test
     steps:
@@ -51,14 +50,10 @@ jobs:
         if: runner.os == 'Windows' && runner.arch == 'ARM64'
         run: Add-Content $env:GITHUB_PATH "$env:ProgramFiles\LLVM\bin"
       - uses: Swatinem/rust-cache@v2
-      - name: cargo build
-        if: matrix.job == 'build'
-        run: cargo build
-
-      - name: cargo check
-        if: matrix.job == 'check'
-        run: cargo check --workspace --all-targets --all-features
-
+        with:
+          # clippy and test artifacts differ, so each needs its own cache
+          key: ${{ matrix.job }}
+          save-if: ${{ github.ref == 'refs/heads/main' }}
       - name: cargo test
         if: matrix.job == 'test'
         run: cargo test --workspace --all-features
@@ -66,8 +61,3 @@ jobs:
       - name: cargo clippy
         if: matrix.job == 'clippy'
         run: cargo clippy --workspace --all-targets --all-features -- -D warnings
-
-      - uses: clechasseur/rs-clippy-check@v6.1.2
-        if: matrix.job == 'clippy'
-        with:
-          args: --workspace --all-targets --all-features

@@ -198,7 +198,7 @@ checksum = "57b212daf2e827b1ccdd778b7eb48ba433e58cb0e4f27b43cd6b7a608425a014"
 
 [[package]]
 name = "allonzy"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "allonzy-cli",
  "allonzy-egui",
@@ -235,7 +235,7 @@ dependencies = [
 
 [[package]]
 name = "allonzy-cli"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "allonzy-ipc",
  "clap",
@@ -245,7 +245,7 @@ dependencies = [
 
 [[package]]
 name = "allonzy-egui"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "allonzy-frontend",
  "allonzy-ipc",
@@ -257,7 +257,7 @@ dependencies = [
 
 [[package]]
 name = "allonzy-frontend"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "allonzy-ipc",
  "jiff",
@@ -266,7 +266,7 @@ dependencies = [
 
 [[package]]
 name = "allonzy-ipc"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "futures",
  "log",
@@ -279,7 +279,7 @@ dependencies = [
 
 [[package]]
 name = "allonzy-proto"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "input-event",
  "num_enum",
@@ -289,7 +289,7 @@ dependencies = [
 
 [[package]]
 name = "allonzy-tui"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "allonzy-frontend",
  "allonzy-ipc",
@@ -2722,7 +2722,7 @@ dependencies = [
 
 [[package]]
 name = "input-capture"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "ashpd",
  "async-trait",
@@ -2749,7 +2749,7 @@ dependencies = [
 
 [[package]]
 name = "input-emulation"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "ashpd",
  "async-trait",
@@ -2773,7 +2773,7 @@ dependencies = [
 
 [[package]]
 name = "input-event"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "num_enum",
  "reis",

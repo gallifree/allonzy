@@ -35,7 +35,7 @@
           allonzy = pkgs.rustPlatform.buildRustPackage {
             pname = "allonzy";
             version = (lib.importTOML ./Cargo.toml).package.version;
-            src = self;
+            src = lib.cleanSource ./.;
             cargoLock.lockFile = ./Cargo.lock;
 
             nativeBuildInputs = [ pkgs.pkg-config pkgs.makeWrapper ];

@@ -1,12 +1,12 @@
 [package]
 name = "allonzy-frontend"
 description = "Shared state model and IPC connection for allonzy frontends"
-version = "0.1.1"
+version = "0.1.2"
 edition = "2024"
 license = "GPL-3.0-or-later"
 repository = "https://github.com/feschber/lan-mouse"
 
 [dependencies]
-allonzy-ipc = { path = "../allonzy-ipc", version = "0.1.1" }
+allonzy-ipc = { path = "../allonzy-ipc", version = "0.1.2" }
 jiff = "0.2"
 log = "0.4.20"
