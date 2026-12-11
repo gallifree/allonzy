@@ -54,9 +54,33 @@ Most current desktop environments and operating systems are fully supported, thi
 
 For more detailed information about os support see [Detailed OS Support](#detailed-os-support)
 
-### Android & IOS
+### Android
 
-A proof of concept for an Android / IOS Application by [rohitsangwan01](https://github.com/rohitsangwan01) can be found [here](https://github.com/rohitsangwan01/lan-mouse-mobile).
+The app in [`android/`](android) lets another device control an Android phone or tablet (Android 13 or newer, arm64).
+It is experimental, and can not control other devices or share the clipboard yet.
+Each release has it as `allonzy-<version>.apk`.
+
+<details>
+    <summary>Build and set up</summary>
+
+Needs the Android SDK and NDK, and the Rust target `aarch64-linux-android`.
+
+```sh
+cd android
+./gradlew assembleDebug
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+```
+
+The app has no root access, so it creates the virtual mouse and keyboard with adb's rights, which it gets from the
+Wireless debugging of the device itself. The app explains how to set this up once. After a restart of the device,
+Wireless debugging has to be turned on again to start it.
+
+To get the mouse back, press the release bind.
+</details>
+
+### iOS
+
+A proof of concept for an Android / iOS application by [rohitsangwan01](https://github.com/rohitsangwan01) can be found [here](https://github.com/rohitsangwan01/lan-mouse-mobile).
 It can be used as a remote control for any device supported by Allonzy.
 
 ## Installation

@@ -26,6 +26,10 @@ mod libei;
 #[cfg(target_os = "macos")]
 mod macos;
 
+#[cfg(any(target_os = "android", test))]
+#[cfg_attr(not(target_os = "android"), allow(dead_code))]
+mod android;
+
 /// fallback input emulation (logs events)
 mod dummy;
 mod error;
@@ -47,6 +51,8 @@ pub enum Backend {
     Windows,
     #[cfg(target_os = "macos")]
     MacOs,
+    #[cfg(target_os = "android")]
+    Android,
     Dummy,
 }
 
@@ -65,6 +71,8 @@ impl Display for Backend {
             Backend::Windows => write!(f, "windows"),
             #[cfg(target_os = "macos")]
             Backend::MacOs => write!(f, "macos"),
+            #[cfg(target_os = "android")]
+            Backend::Android => write!(f, "android"),
             Backend::Dummy => write!(f, "dummy"),
         }
     }
@@ -91,6 +99,8 @@ impl InputEmulation {
             Backend::Windows => Box::new(windows::WindowsEmulation::new()?),
             #[cfg(target_os = "macos")]
             Backend::MacOs => Box::new(macos::MacOSEmulation::new()?),
+            #[cfg(target_os = "android")]
+            Backend::Android => Box::new(android::AndroidEmulation::new().await?),
             Backend::Dummy => Box::new(dummy::DummyEmulation::new()),
         };
         Ok(Self {
@@ -122,6 +132,10 @@ impl InputEmulation {
             Backend::Windows,
             #[cfg(target_os = "macos")]
             Backend::MacOs,
+            #[cfg(target_os = "android")]
+            Backend::Android,
+            // looks like it works, so not where emulation has to be set up first
+            #[cfg(not(target_os = "android"))]
             Backend::Dummy,
         ] {
             match Self::with_backend(backend).await {

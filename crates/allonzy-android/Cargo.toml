@@ -1,0 +1,33 @@
+[package]
+name = "allonzy-android"
+description = "Android app for allonzy"
+version = "0.2.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+
+[lib]
+# loaded by android/
+name = "allonzy_android"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+# on-device ADB
+curve25519-dalek = "4"
+ring = "0.17"
+rustls = { version = "0.23.12", default-features = false, features = ["std", "ring"] }
+
+[target.'cfg(target_os = "android")'.dependencies]
+allonzy = { path = "../..", default-features = false }
+allonzy-egui = { path = "../allonzy-egui", version = "0.2.0" }
+allonzy-ipc = { path = "../allonzy-ipc", version = "0.2.0" }
+# its GameActivity version has to match android/app/build.gradle.kts
+log = "0.4.20"
+android-activity = { version = "0.6.1", features = ["game-activity"] }
+android_logger = "0.15"
+egui = "0.38.0"
+egui-wgpu = { version = "0.38.0", default-features = false }
+jni = "0.22"
+pollster = "0.4"
+raw-window-handle = "0.6"
+tokio = { version = "1.32.0", features = ["rt", "net", "time"] }
+wgpu = "30"

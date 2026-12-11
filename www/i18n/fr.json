@@ -1,12 +1,12 @@
 {
   "meta": {
     "title": "Allonzy : une souris et un clavier pour tous vos ordinateurs",
-    "description": "Logiciel libre et gratuit pour partager une souris et un clavier entre Linux, Windows et macOS sur votre réseau local."
+    "description": "Logiciel libre et gratuit pour partager une souris et un clavier entre Linux, Windows et macOS sur votre réseau local. Les appareils Android peuvent aussi être contrôlés."
   },
-  "nav": { "compat": "Compatibilité", "language": "Langue" },
+  "nav": { "projects": "Tous les projets", "compat": "Compatibilité", "language": "Langue" },
   "hero": {
     "title": "Une souris et un clavier pour tous vos ordinateurs",
-    "sub": "Poussez le curseur au-delà du bord d’un écran : il arrive sur l’ordinateur d’à côté. Fonctionne entre Linux, Windows et macOS sur votre réseau local.",
+    "sub": "Poussez le curseur au-delà du bord d’un écran : il arrive sur l’ordinateur d’à côté. Fonctionne entre Linux, Windows et macOS sur votre réseau local. Les appareils Android peuvent aussi être contrôlés.",
     "cta": "Télécharger Allonzy",
     "hint": "Déplacez votre pointeur d’un écran à l’autre et tapez au clavier. Les touches suivent le curseur."
   },
@@ -32,7 +32,7 @@
     "receives": "Peut être contrôlé",
     "yes": "Oui",
     "notYet": "Pas encore",
-    "note": "Pour l’instant, les gestes du pavé tactile ne peuvent être envoyés que depuis Linux, et certains environnements demandent une configuration supplémentaire. Pour partager le presse-papiers, chaque ordinateur doit autoriser l’autre."
+    "note": "Pour l’instant, les gestes du pavé tactile ne peuvent être envoyés que depuis Linux, et certains environnements demandent une configuration supplémentaire. Pour partager le presse-papiers, chaque ordinateur doit autoriser l’autre. La prise en charge d’Android est expérimentale : le presse-papiers n’y est pas encore partagé."
   },
   "download": {
     "title": "Télécharger Allonzy",

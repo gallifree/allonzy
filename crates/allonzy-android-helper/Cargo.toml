@@ -1,0 +1,9 @@
+[package]
+name = "allonzy-android-helper"
+description = "creates the virtual keyboard and mouse of allonzy on Android"
+version = "0.2.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+
+[target.'cfg(any(target_os = "linux", target_os = "android"))'.dependencies]
+libc = "0.2.148"

@@ -1,15 +1,18 @@
 [package]
 name = "allonzy-egui"
 description = "egui frontend for allonzy"
-version = "0.1.2"
+version = "0.2.0"
 edition = "2024"
 license = "GPL-3.0-or-later"
 repository = "https://github.com/feschber/lan-mouse"
 
 [dependencies]
-eframe = "0.38.0"
-allonzy-frontend = { path = "../allonzy-frontend", version = "0.1.2" }
-allonzy-ipc = { path = "../allonzy-ipc", version = "0.1.2" }
+egui = "0.38.0"
+allonzy-frontend = { path = "../allonzy-frontend", version = "0.2.0" }
+allonzy-ipc = { path = "../allonzy-ipc", version = "0.2.0" }
 log = "0.4.20"
 lucide-icons = "1.89.0"
 thiserror = "2.0.0"
+
+[target.'cfg(not(target_os = "android"))'.dependencies]
+eframe = "0.38.0"

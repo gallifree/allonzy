@@ -1,12 +1,12 @@
 {
   "meta": {
     "title": "Allonzy：一套键鼠，控制所有电脑",
-    "description": "免费开源软件，通过局域网在 Linux、Windows 和 macOS 之间共享鼠标和键盘。"
+    "description": "免费开源软件，通过局域网在 Linux、Windows 和 macOS 之间共享鼠标和键盘。还可以控制 Android 设备。"
   },
-  "nav": { "compat": "兼容性", "language": "语言" },
+  "nav": { "projects": "所有项目", "compat": "兼容性", "language": "语言" },
   "hero": {
     "title": "一套键鼠，控制所有电脑",
-    "sub": "将光标移出屏幕边缘，它就会出现在旁边的电脑上。支持 Linux、Windows 和 macOS，通过局域网连接。",
+    "sub": "将光标移出屏幕边缘，它就会出现在旁边的电脑上。支持 Linux、Windows 和 macOS，通过局域网连接。还可以控制 Android 设备。",
     "cta": "下载 Allonzy",
     "hint": "在屏幕之间移动鼠标并打字，光标在哪里，文字就出现在哪里。"
   },
@@ -32,7 +32,7 @@
     "receives": "被其他电脑控制",
     "yes": "支持",
     "notYet": "暂不支持",
-    "note": "触控板手势目前只能从 Linux 发送，部分桌面环境需要额外设置。共享剪贴板需要两台电脑相互授权。"
+    "note": "触控板手势目前只能从 Linux 发送，部分桌面环境需要额外设置。共享剪贴板需要两台电脑相互授权。Android 支持尚处于实验阶段，暂不支持共享剪贴板。"
   },
   "download": {
     "title": "下载 Allonzy",

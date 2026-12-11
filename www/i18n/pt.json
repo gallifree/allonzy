@@ -1,12 +1,12 @@
 {
   "meta": {
     "title": "Allonzy: um mouse e um teclado para todos os seus computadores",
-    "description": "Software livre e gratuito para compartilhar mouse e teclado entre Linux, Windows e macOS na sua rede local."
+    "description": "Software livre e gratuito para compartilhar mouse e teclado entre Linux, Windows e macOS na sua rede local. Também dá para controlar dispositivos Android."
   },
-  "nav": { "compat": "Compatibilidade", "language": "Idioma" },
+  "nav": { "projects": "Todos os projetos", "compat": "Compatibilidade", "language": "Idioma" },
   "hero": {
     "title": "Um mouse e um teclado para todos os seus computadores",
-    "sub": "Leve o cursor além da borda de uma tela e ele chega ao computador ao lado. Funciona entre Linux, Windows e macOS na sua rede local.",
+    "sub": "Leve o cursor além da borda de uma tela e ele chega ao computador ao lado. Funciona entre Linux, Windows e macOS na sua rede local. Também dá para controlar dispositivos Android.",
     "cta": "Baixar o Allonzy",
     "hint": "Mova o ponteiro entre as telas e digite. As teclas vão para onde o cursor estiver."
   },
@@ -32,7 +32,7 @@
     "receives": "Pode ser controlado",
     "yes": "Sim",
     "notYet": "Ainda não",
-    "note": "Por enquanto, os gestos do touchpad só podem ser enviados do Linux, e alguns ambientes exigem configuração adicional. Para compartilhar a área de transferência, os dois computadores precisam autorizar um ao outro."
+    "note": "Por enquanto, os gestos do touchpad só podem ser enviados do Linux, e alguns ambientes exigem configuração adicional. Para compartilhar a área de transferência, os dois computadores precisam autorizar um ao outro. O suporte ao Android é experimental: ainda não é possível compartilhar a área de transferência."
   },
   "download": {
     "title": "Baixar o Allonzy",

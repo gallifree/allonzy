@@ -16,6 +16,7 @@ const SYSTEMS = [
   { name: 'KDE Plasma 6.1+', sends: true },
   { name: 'Sway, Hyprland, Wayfire', sends: true },
   { name: 'X11', sends: false },
+  { name: 'Android 13+', sends: false },
 ]
 
 export default function Page() {
@@ -49,6 +50,9 @@ export default function Page() {
                 ))}
               </ul>
             </details>
+            <a className="button" href="https://gallifree.app">
+              {t('nav.projects')}
+            </a>
           </nav>
         </header>
         <section className="wrap hero">
@@ -129,6 +133,10 @@ export default function Page() {
           <a className="os screen-2" href={RELEASES}>
             <strong>Windows 11</strong>
             <span>x86_64, arm64</span>
+          </a>
+          <a className="os screen-3" href={RELEASES}>
+            <strong>Android 13+</strong>
+            <span>arm64</span>
           </a>
         </div>
         <p className="wrap note">

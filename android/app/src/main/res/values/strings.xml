@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">Allonzy</string>
+    <string name="service_running">This device can be controlled</string>
+    <string name="stop">Stop</string>
+    <string name="access">Mouse and keyboard access</string>
+    <string name="waiting_for_pairing">In Wireless debugging, tap \"Pair device with pairing code\"</string>
+    <string name="pairing_timeout">No pairing code was shown. Press Set up in Allonzy to try again.</string>
+    <string name="type_code">Type the pairing code here, and keep it on the screen</string>
+    <string name="enter_code">Enter code</string>
+    <string name="code">6 digits</string>
+    <string name="pairing">Pairing…</string>
+    <string name="pairing_failed">Pairing failed: %1$s</string>
+    <string name="starting">Starting…</string>
+    <string name="access_ready">Ready</string>
+    <string name="no_wireless_debugging">Wireless debugging is off, or Wi-Fi is not connected.</string>
+</resources>

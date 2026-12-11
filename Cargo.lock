@@ -198,7 +198,7 @@ checksum = "57b212daf2e827b1ccdd778b7eb48ba433e58cb0e4f27b43cd6b7a608425a014"
 
 [[package]]
 name = "allonzy"
-version = "0.1.2"
+version = "0.2.0"
 dependencies = [
  "allonzy-cli",
  "allonzy-egui",
@@ -234,8 +234,37 @@ dependencies = [
 ]
 
 [[package]]
+name = "allonzy-android"
+version = "0.2.0"
+dependencies = [
+ "allonzy",
+ "allonzy-egui",
+ "allonzy-ipc",
+ "android-activity",
+ "android_logger",
+ "curve25519-dalek",
+ "egui",
+ "egui-wgpu",
+ "jni",
+ "log",
+ "pollster 0.4.0",
+ "raw-window-handle",
+ "ring",
+ "rustls",
+ "tokio",
+ "wgpu",
+]
+
+[[package]]
+name = "allonzy-android-helper"
+version = "0.2.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
 name = "allonzy-cli"
-version = "0.1.2"
+version = "0.2.0"
 dependencies = [
  "allonzy-ipc",
  "clap",
@@ -245,11 +274,12 @@ dependencies = [
 
 [[package]]
 name = "allonzy-egui"
-version = "0.1.2"
+version = "0.2.0"
 dependencies = [
  "allonzy-frontend",
  "allonzy-ipc",
  "eframe",
+ "egui",
  "log",
  "lucide-icons",
  "thiserror 2.0.18",
@@ -257,7 +287,7 @@ dependencies = [
 
 [[package]]
 name = "allonzy-frontend"
-version = "0.1.2"
+version = "0.2.0"
 dependencies = [
  "allonzy-ipc",
  "jiff",
@@ -266,7 +296,7 @@ dependencies = [
 
 [[package]]
 name = "allonzy-ipc"
-version = "0.1.2"
+version = "0.2.0"
 dependencies = [
  "futures",
  "log",
@@ -279,7 +309,7 @@ dependencies = [
 
 [[package]]
 name = "allonzy-proto"
-version = "0.1.2"
+version = "0.2.0"
 dependencies = [
  "input-event",
  "num_enum",
@@ -289,7 +319,7 @@ dependencies = [
 
 [[package]]
 name = "allonzy-tui"
-version = "0.1.2"
+version = "0.2.0"
 dependencies = [
  "allonzy-frontend",
  "allonzy-ipc",
@@ -312,6 +342,7 @@ dependencies = [
  "ndk-context",
  "ndk-sys",
  "num_enum",
+ "simd_cesu8",
  "thiserror 2.0.18",
 ]
 
@@ -320,6 +351,23 @@ name = "android-properties"
 version = "0.2.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "fc7eb209b1518d6bb87b283c20095f5228ecda460da70b44f0802523dea6da04"
+
+[[package]]
+name = "android_log-sys"
+version = "0.3.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "84521a3cf562bc62942e294181d9eef17eb38ceb8c68677bc49f144e4c3d4f8d"
+
+[[package]]
+name = "android_logger"
+version = "0.15.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "dbb4e440d04be07da1f1bf44fb4495ebd58669372fe0cffa6e48595ac5bd88a3"
+dependencies = [
+ "android_log-sys",
+ "env_filter 0.1.4",
+ "log",
+]
 
 [[package]]
 name = "android_system_properties"
@@ -1618,7 +1666,7 @@ dependencies = [
  "objc2-foundation 0.3.2",
  "parking_lot",
  "percent-encoding",
- "pollster",
+ "pollster 1.0.3",
  "profiling",
  "raw-window-handle",
  "send_wrapper",
@@ -1790,6 +1838,16 @@ dependencies = [
 
 [[package]]
 name = "env_filter"
+version = "0.1.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1bf3c259d255ca70051b30e2e95b5446cdb8949ac4cd22c0d7fd634d89f568e2"
+dependencies = [
+ "log",
+ "regex",
+]
+
+[[package]]
+name = "env_filter"
 version = "1.0.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "32e90c2accc4b07a8456ea0debdc2e7587bdd890680d71173a15d4ae604f6eef"
@@ -1806,7 +1864,7 @@ checksum = "0621c04f2196ac3f488dd583365b9c09be011a4ab8b9f37248ffcc8f6198b56a"
 dependencies = [
  "anstream",
  "anstyle",
- "env_filter",
+ "env_filter 1.0.1",
  "jiff",
  "log",
 ]
@@ -2272,19 +2330,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "git2"
-version = "0.20.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7b88256088d75a56f8ecfa070513a775dd9107f6530ef14919dac831af9cfe2b"
-dependencies = [
- "bitflags 2.13.2",
- "libc",
- "libgit2-sys",
- "log",
- "url",
-]
-
-[[package]]
 name = "gl_generator"
 version = "0.14.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2722,7 +2767,7 @@ dependencies = [
 
 [[package]]
 name = "input-capture"
-version = "0.1.2"
+version = "0.2.0"
 dependencies = [
  "ashpd",
  "async-trait",
@@ -2749,7 +2794,7 @@ dependencies = [
 
 [[package]]
 name = "input-emulation"
-version = "0.1.2"
+version = "0.2.0"
 dependencies = [
  "ashpd",
  "async-trait",
@@ -2773,7 +2818,7 @@ dependencies = [
 
 [[package]]
 name = "input-event"
-version = "0.1.2"
+version = "0.2.0"
 dependencies = [
  "num_enum",
  "reis",
@@ -2847,7 +2892,7 @@ dependencies = [
  "portable-atomic",
  "portable-atomic-util",
  "serde_core",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -3064,18 +3109,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
 
 [[package]]
-name = "libgit2-sys"
-version = "0.18.3+1.9.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c9b3acc4b91781bb0b3386669d325163746af5f6e4f73e6d2d630e09a35f3487"
-dependencies = [
- "cc",
- "libc",
- "libz-sys",
- "pkg-config",
-]
-
-[[package]]
 name = "libloading"
 version = "0.8.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3101,18 +3134,6 @@ dependencies = [
  "libc",
  "plain",
  "redox_syscall 0.9.5",
-]
-
-[[package]]
-name = "libz-sys"
-version = "1.1.28"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fc3a226e576f50782b3305c5ccf458698f92798987f551c6a02efe8276721e22"
-dependencies = [
- "cc",
- "libc",
- "pkg-config",
- "vcpkg",
 ]
 
 [[package]]
@@ -4352,6 +4373,12 @@ dependencies = [
 
 [[package]]
 name = "pollster"
+version = "0.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2f3a9f18d041e6d0e102a0a46750538147e5e8992d3b4873aaafee2520b00ce3"
+
+[[package]]
+name = "pollster"
 version = "1.0.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7e9b9cf600136f5b976fbc5727d58c26e1ecab8ee23088d44ef1c7af793550ab"
@@ -5155,7 +5182,6 @@ checksum = "3c798acfc78a69c7b038adde44084d8df875555b091da42c90ae46257cdcc41a"
 dependencies = [
  "cargo_metadata",
  "const_format",
- "git2",
  "is_debug",
  "serde_json",
  "time",
@@ -6060,12 +6086,6 @@ dependencies = [
  "serde_core",
  "wasm-bindgen",
 ]
-
-[[package]]
-name = "vcpkg"
-version = "0.2.15"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "accd4ea62f7bb7a82fe23066fb0957d48ef677f6eeb8215f372f52e48bb32426"
 
 [[package]]
 name = "vello_common"

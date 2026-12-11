@@ -1,12 +1,12 @@
 {
   "meta": {
     "title": "Allonzy: un ratón y un teclado para todos tus ordenadores",
-    "description": "Software libre y gratuito para compartir ratón y teclado entre Linux, Windows y macOS en tu red local."
+    "description": "Software libre y gratuito para compartir ratón y teclado entre Linux, Windows y macOS en tu red local. También puedes controlar dispositivos Android."
   },
-  "nav": { "compat": "Compatibilidad", "language": "Idioma" },
+  "nav": { "projects": "Todos los proyectos", "compat": "Compatibilidad", "language": "Idioma" },
   "hero": {
     "title": "Un ratón y un teclado para todos tus ordenadores",
-    "sub": "Lleva el cursor más allá del borde de una pantalla y aparecerá en el ordenador de al lado. Funciona entre Linux, Windows y macOS en tu red local.",
+    "sub": "Lleva el cursor más allá del borde de una pantalla y aparecerá en el ordenador de al lado. Funciona entre Linux, Windows y macOS en tu red local. También puedes controlar dispositivos Android.",
     "cta": "Descargar Allonzy",
     "hint": "Mueve el puntero por las pantallas y escribe. Las teclas van adonde esté el cursor."
   },
@@ -32,7 +32,7 @@
     "receives": "Puede controlarse",
     "yes": "Sí",
     "notYet": "Todavía no",
-    "note": "Por ahora, los gestos del panel táctil solo se pueden enviar desde Linux, y algunos escritorios requieren configuración adicional. Para compartir el portapapeles, ambos ordenadores deben autorizarse mutuamente."
+    "note": "Por ahora, los gestos del panel táctil solo se pueden enviar desde Linux, y algunos escritorios requieren configuración adicional. Para compartir el portapapeles, ambos ordenadores deben autorizarse mutuamente. La compatibilidad con Android es experimental: todavía no permite compartir el portapapeles."
   },
   "download": {
     "title": "Descargar Allonzy",

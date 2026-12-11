@@ -1,12 +1,12 @@
 {
   "meta": {
     "title": "Allonzy: eine Maus und Tastatur für alle deine Computer",
-    "description": "Freie Open-Source-Software, um Maus und Tastatur im lokalen Netzwerk zwischen Linux, Windows und macOS zu teilen."
+    "description": "Freie Open-Source-Software, um Maus und Tastatur im lokalen Netzwerk zwischen Linux, Windows und macOS zu teilen. Auch Android-Geräte lassen sich steuern."
   },
-  "nav": { "compat": "Kompatibilität", "language": "Sprache" },
+  "nav": { "projects": "Alle Projekte", "compat": "Kompatibilität", "language": "Sprache" },
   "hero": {
     "title": "Eine Maus und Tastatur für alle deine Computer",
-    "sub": "Schieb den Mauszeiger über den Bildschirmrand, und er landet auf dem nächsten Computer. Funktioniert mit Linux, Windows und macOS in deinem lokalen Netzwerk.",
+    "sub": "Schieb den Mauszeiger über den Bildschirmrand, und er landet auf dem nächsten Computer. Funktioniert mit Linux, Windows und macOS in deinem lokalen Netzwerk. Auch Android-Geräte lassen sich steuern.",
     "cta": "Allonzy herunterladen",
     "hint": "Beweg den Mauszeiger über die Bildschirme und tippe. Die Tasten landen dort, wo der Zeiger ist."
   },
@@ -32,7 +32,7 @@
     "receives": "Ist steuerbar",
     "yes": "Ja",
     "notYet": "Noch nicht",
-    "note": "Touchpad-Gesten lassen sich vorerst nur von Linux aus senden, und manche Desktops müssen dafür extra eingerichtet werden. Für die gemeinsame Zwischenablage müssen sich beide Computer gegenseitig autorisieren."
+    "note": "Touchpad-Gesten lassen sich vorerst nur von Linux aus senden, und manche Desktops müssen dafür extra eingerichtet werden. Für die gemeinsame Zwischenablage müssen sich beide Computer gegenseitig autorisieren. Die Android-Unterstützung ist experimentell: Die Zwischenablage lässt sich dort noch nicht teilen."
   },
   "download": {
     "title": "Allonzy herunterladen",

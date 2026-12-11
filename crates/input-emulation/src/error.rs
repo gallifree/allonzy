@@ -68,6 +68,9 @@ pub enum EmulationCreationError {
     #[cfg(windows)]
     #[error("windows: `{0}`")]
     Windows(#[from] WindowsEmulationCreationError),
+    #[cfg(target_os = "android")]
+    #[error("android: {0}")]
+    Android(#[from] AndroidEmulationCreationError),
     #[error("capture error")]
     NoAvailableBackend,
 }
@@ -152,6 +155,15 @@ pub enum XdpEmulationCreationError {
 pub enum X11EmulationCreationError {
     #[error("could not open display")]
     OpenDisplay,
+}
+
+#[cfg(any(target_os = "android", test))]
+#[derive(Debug, Error)]
+pub enum AndroidEmulationCreationError {
+    #[error("mouse and keyboard access is not set up")]
+    NotSetUp,
+    #[error("mouse and keyboard access is not running: {0}")]
+    Helper(#[from] io::Error),
 }
 
 #[cfg(target_os = "macos")]

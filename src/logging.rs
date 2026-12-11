@@ -1,6 +1,6 @@
 //! Keeps the latest log lines so that the service can show them in frontends.
 
-use log::{Level, Log, Metadata, Record};
+use log::{Level, LevelFilter, Log, Metadata, Record};
 use std::{collections::VecDeque, sync::Mutex, time::SystemTime};
 use tokio::sync::Notify;
 
@@ -39,9 +39,9 @@ impl Buffer {
     }
 }
 
-struct Logger(env_logger::Logger);
+struct Logger<L>(L);
 
-impl Log for Logger {
+impl<L: Log> Log for Logger<L> {
     fn enabled(&self, metadata: &Metadata) -> bool {
         self.0.enabled(metadata)
     }
@@ -49,7 +49,7 @@ impl Log for Logger {
     fn log(&self, record: &Record) {
         self.0.log(record);
         // sending lines to the frontends logs at debug level, which must not create new lines
-        if record.level() <= Level::Info && self.0.matches(record) {
+        if record.level() <= Level::Info && self.0.enabled(record.metadata()) {
             let line = format!("{:<5} {}", record.level(), record.args());
             BUFFER.lock().expect("lock").push((SystemTime::now(), line));
             NEW_LINES.notify_one();
@@ -63,7 +63,13 @@ impl Log for Logger {
 
 pub fn init(env: env_logger::Env) {
     let logger = env_logger::Builder::from_env(env).build();
-    log::set_max_level(logger.filter());
+    let level = logger.filter();
+    init_with(logger, level);
+}
+
+/// Logs to `logger` and frontends.
+pub fn init_with(logger: impl Log + 'static, level: LevelFilter) {
+    log::set_max_level(level);
     log::set_boxed_logger(Box::new(Logger(logger))).expect("logger is only set once");
 }
 

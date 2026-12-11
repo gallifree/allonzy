@@ -1,12 +1,12 @@
 {
   "meta": {
     "title": "Allonzy: one mouse and keyboard for all your computers",
-    "description": "Free, open-source software to share a mouse and keyboard between Linux, Windows and macOS over your local network."
+    "description": "Free, open-source software to share a mouse and keyboard between Linux, Windows and macOS over your local network. Android devices can be controlled too."
   },
-  "nav": { "compat": "Compatibility", "language": "Language" },
+  "nav": { "projects": "All projects", "compat": "Compatibility", "language": "Language" },
   "hero": {
     "title": "One mouse and keyboard for all your computers",
-    "sub": "Push the cursor past the edge of one screen and it lands on the next computer. Works across Linux, Windows and macOS on your local network.",
+    "sub": "Push the cursor past the edge of one screen and it lands on the next computer. Works across Linux, Windows and macOS on your local network. Android devices can be controlled too.",
     "cta": "Download Allonzy",
     "hint": "Move your pointer across the screens and type. Keys go wherever the cursor is."
   },
@@ -32,7 +32,7 @@
     "receives": "Can be controlled",
     "yes": "Yes",
     "notYet": "Not yet",
-    "note": "Touchpad gestures can only be sent from Linux for now, and some desktops need extra setup. Clipboard sharing requires both computers to authorize each other."
+    "note": "Touchpad gestures can only be sent from Linux for now, and some desktops need extra setup. Clipboard sharing requires both computers to authorize each other. Android support is experimental: it can not share the clipboard yet."
   },
   "download": {
     "title": "Download Allonzy",

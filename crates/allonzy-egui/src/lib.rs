@@ -2,30 +2,33 @@
 //!
 //! Talks to the allonzy service over IPC (see `allonzy-ipc`); the
 //! service must already be running or starting (the `allonzy` binary
-//! takes care of that).
+//! takes care of that). On Android, `allonzy-android` shows the [`App`].
 
 #[cfg(target_os = "macos")]
 mod macos_privacy;
 
 use std::collections::HashMap;
 
-use allonzy_frontend::{
-    CLIPBOARD_HELP, Cell, Connection, GESTURES_HELP, Model, format_ips, non_empty, parse_ips,
-};
+pub use allonzy_frontend::{Connection, Model};
+
+use allonzy_frontend::{CLIPBOARD_HELP, Cell, GESTURES_HELP, format_ips, non_empty, parse_ips};
 use allonzy_ipc::{ClientConfig, ClientHandle, FrontendRequest, Position, Status};
-use eframe::egui::{
+use egui::{
     self, Align2, Color32, CornerRadius, FontId, Id, Pos2, Rect, RichText, Sense, Stroke,
     StrokeKind, Vec2,
 };
-use lucide_icons::Icon;
+pub use lucide_icons::Icon;
+#[cfg(not(target_os = "android"))]
 use thiserror::Error;
 
+#[cfg(not(target_os = "android"))]
 #[derive(Debug, Error)]
 pub enum EguiError {
     #[error("egui frontend failed: {0}")]
     Eframe(String),
 }
 
+#[cfg(not(target_os = "android"))]
 /// Runs the egui frontend until its window is closed.
 pub fn run() -> Result<(), EguiError> {
     // rendered from resources/mu.gallifree.Allonzy.svg
@@ -64,7 +67,7 @@ pub fn run() -> Result<(), EguiError> {
                 logo_image,
                 egui::TextureOptions::LINEAR.with_mipmap_mode(Some(egui::TextureFilter::Linear)),
             );
-            Ok(Box::new(App::new(conn, logo)))
+            Ok(Box::new(App::new(conn, Some(logo), None)))
         }),
     )
     .map_err(|e| EguiError::Eframe(e.to_string()))
@@ -72,7 +75,7 @@ pub fn run() -> Result<(), EguiError> {
 
 const FONT_SIZE: f32 = 16.0;
 
-fn set_style(ctx: &egui::Context) {
+pub fn set_style(ctx: &egui::Context) {
     let mut fonts = egui::FontDefinitions::default();
     fonts.font_data.insert(
         "lucide".into(),
@@ -107,7 +110,7 @@ fn set_style(ctx: &egui::Context) {
     });
 }
 
-fn with_icon(icon: Icon, text: impl std::fmt::Display) -> String {
+pub fn with_icon(icon: Icon, text: impl std::fmt::Display) -> String {
     format!("{}  {text}", char::from(icon))
 }
 
@@ -199,8 +202,12 @@ impl Draft {
     }
 }
 
-struct App {
-    logo: egui::TextureHandle,
+/// Contents of the first tab on a device that does not control others.
+pub type DeviceTab = Box<dyn FnMut(&mut egui::Ui, &Model)>;
+
+pub struct App {
+    logo: Option<egui::TextureHandle>,
+    device_tab: Option<DeviceTab>,
     conn: Connection,
     model: Model,
     connected: bool,
@@ -215,9 +222,14 @@ struct App {
 }
 
 impl App {
-    fn new(conn: Connection, logo: egui::TextureHandle) -> Self {
+    pub fn new(
+        conn: Connection,
+        logo: Option<egui::TextureHandle>,
+        device_tab: Option<DeviceTab>,
+    ) -> Self {
         Self {
             logo,
+            device_tab,
             conn,
             model: Model::default(),
             connected: true,
@@ -260,15 +272,17 @@ impl App {
     }
 
     fn top_bar(&mut self, ui: &mut egui::Ui) {
-        ui.horizontal(|ui| {
-            ui.image((self.logo.id(), Vec2::splat(24.0)));
+        ui.horizontal_wrapped(|ui| {
+            if let Some(logo) = &self.logo {
+                ui.image((logo.id(), Vec2::splat(24.0)));
+            }
             ui.heading("Allonzy");
             ui.separator();
-            ui.selectable_value(
-                &mut self.tab,
-                Tab::Clients,
-                with_icon(Icon::Monitor, "Clients"),
-            );
+            let first = match self.device_tab {
+                Some(_) => with_icon(Icon::Smartphone, "Device"),
+                None => with_icon(Icon::Monitor, "Clients"),
+            };
+            ui.selectable_value(&mut self.tab, Tab::Clients, first);
             let access = format!(
                 "Access{}",
                 if self.model.pending_auth.is_empty() {
@@ -293,7 +307,9 @@ impl App {
                 );
                 ui.separator();
             }
-            if status_chip(ui, Icon::MousePointerClick, "Capture", self.model.capture) {
+            if self.device_tab.is_none()
+                && status_chip(ui, Icon::MousePointerClick, "Capture", self.model.capture)
+            {
                 self.request(FrontendRequest::EnableCapture);
             }
             if status_chip(ui, Icon::Keyboard, "Emulation", self.model.emulation) {
@@ -332,6 +348,9 @@ impl App {
     }
 
     fn clients_tab(&mut self, ui: &mut egui::Ui) {
+        if let Some(device_tab) = &mut self.device_tab {
+            return device_tab(ui, &self.model);
+        }
         ui.horizontal_wrapped(|ui| {
             ui.strong(with_icon(Icon::LayoutGrid, "Screen layout"));
             ui.weak("Drag a client or this device to a side");
@@ -723,23 +742,25 @@ impl App {
             },
         );
 
-        section(ui, Icon::Clipboard, "Clipboard", |ui| {
-            let clipboard = self.model.clipboard;
-            if switch(ui, clipboard, "Share the clipboard with authorized devices") {
-                self.request(FrontendRequest::ShareClipboard(!clipboard));
-            }
-            for line in CLIPBOARD_HELP {
-                ui.weak(line);
-            }
-        });
+        if self.device_tab.is_none() {
+            section(ui, Icon::Clipboard, "Clipboard", |ui| {
+                let clipboard = self.model.clipboard;
+                if switch(ui, clipboard, "Share the clipboard with authorized devices") {
+                    self.request(FrontendRequest::ShareClipboard(!clipboard));
+                }
+                for line in CLIPBOARD_HELP {
+                    ui.weak(line);
+                }
+            });
 
-        section(ui, Icon::Hand, "Touchpad gestures", |ui| {
-            let gestures = self.model.gestures;
-            if switch(ui, gestures, "Send touchpad gestures to other devices") {
-                self.request(FrontendRequest::ShareGestures(!gestures));
-            }
-            ui.weak(GESTURES_HELP);
-        });
+            section(ui, Icon::Hand, "Touchpad gestures", |ui| {
+                let gestures = self.model.gestures;
+                if switch(ui, gestures, "Send touchpad gestures to other devices") {
+                    self.request(FrontendRequest::ShareGestures(!gestures));
+                }
+                ui.weak(GESTURES_HELP);
+            });
+        }
 
         section(ui, Icon::Link, "Connected devices", |ui| {
             if self.model.incoming.is_empty() {
@@ -832,6 +853,7 @@ impl App {
         };
         let mut decision = None;
         egui::Window::new("Unauthorized device")
+            .max_width(ctx.content_rect().width() - 40.0)
             .collapsible(false)
             .resizable(false)
             .anchor(Align2::CENTER_CENTER, [0.0, 0.0])
@@ -910,7 +932,7 @@ impl App {
 }
 
 /// A titled full-width box.
-fn section(ui: &mut egui::Ui, icon: Icon, title: &str, content: impl FnOnce(&mut egui::Ui)) {
+pub fn section(ui: &mut egui::Ui, icon: Icon, title: &str, content: impl FnOnce(&mut egui::Ui)) {
     egui::Frame::group(ui.style())
         .inner_margin(12.0)
         .show(ui, |ui| {
@@ -964,8 +986,15 @@ fn status_chip(ui: &mut egui::Ui, icon: Icon, name: &str, status: Status) -> boo
     }
 }
 
+#[cfg(not(target_os = "android"))]
 impl eframe::App for App {
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
+        self.show(ui);
+    }
+}
+
+impl App {
+    pub fn show(&mut self, ui: &mut egui::Ui) {
         let ctx = ui.ctx().clone();
         let ctx = &ctx;
         self.connected = self.conn.poll(&mut self.model);
